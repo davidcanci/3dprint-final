@@ -1,166 +1,102 @@
 // ================================
-// 3D Print Studio - JavaScript
+// 3D Print Studio - Enhanced JavaScript
+// With Language Support & Particle Effects
 // ================================
 
-// Product Data
-const products = [
-    {
-        id: 1,
-        name: "Dragon Guardian",
-        category: "figurines",
-        price: 89.99,
-        oldPrice: null,
-        rating: 5,
-        reviews: 124,
-        badge: "featured",
-        description: "An intricately detailed dragon figurine, perfect for collectors and tabletop gaming enthusiasts. Printed with premium resin for maximum detail.",
-        gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-        icon: "fa-dragon"
+// ================================
+// Language System
+// ================================
+let currentLanguage = localStorage.getItem('language') || 'en';
+
+const translations = {
+    en: {
+        // Products
+        products: [
+            { id: 1, name: "Dragon Guardian", category: "figurines", categoryLabel: "Figurines", description: "An intricately detailed dragon figurine, perfect for collectors and tabletop gaming enthusiasts. Printed with premium resin for maximum detail." },
+            { id: 2, name: "Geometric Vase", category: "home-decor", categoryLabel: "Home Decor", description: "Modern geometric vase with intricate patterns. Perfect for succulents or as a standalone decorative piece." },
+            { id: 3, name: "Mech Robot", category: "figurines", categoryLabel: "Figurines", description: "Fully articulated mech robot with movable joints. A masterpiece of 3D printing engineering." },
+            { id: 4, name: "Cable Organizer", category: "gadgets", categoryLabel: "Gadgets", description: "Keep your desk tidy with this elegant cable management solution. Fits all standard cables." },
+            { id: 5, name: "Spiral Ring", category: "jewelry", categoryLabel: "Jewelry", description: "Elegant spiral ring design printed in durable nylon. Available in multiple colors." },
+            { id: 6, name: "Phone Stand Pro", category: "gadgets", categoryLabel: "Gadgets", description: "Adjustable phone stand with multiple viewing angles. Compatible with all smartphones." },
+            { id: 7, name: "Crystal Pendant", category: "jewelry", categoryLabel: "Jewelry", description: "Stunning crystal-inspired pendant with intricate internal geometry. A true conversation starter." },
+            { id: 8, name: "Desktop Planter", category: "home-decor", categoryLabel: "Home Decor", description: "Self-watering desktop planter perfect for small succulents or air plants." },
+            { id: 9, name: "Knight Chess Set", category: "figurines", categoryLabel: "Figurines", description: "Complete medieval chess set with intricately detailed pieces. A collector's dream." },
+            { id: 10, name: "Headphone Hook", category: "gadgets", categoryLabel: "Gadgets", description: "Sleek under-desk headphone hook. Strong enough for the heaviest headphones." },
+            { id: 11, name: "Moon Lamp", category: "home-decor", categoryLabel: "Home Decor", description: "Highly detailed moon replica with LED lighting. Perfect ambient lighting for any room." },
+            { id: 12, name: "Bracelet Collection", category: "jewelry", categoryLabel: "Jewelry", description: "Set of 3 interlocking bracelets with unique patterns. Lightweight and comfortable." }
+        ],
+        // UI Text
+        addToCart: "Add to Cart",
+        quickView: "Quick View",
+        addToWishlist: "Add to Wishlist",
+        reviews: "reviews",
+        quantity: "Quantity",
+        emptyCart: "Your cart is empty",
+        addedToCart: "added to cart!",
+        removedFromCart: "Item removed from cart",
+        addedToWishlist: "added to wishlist!",
+        thankYouSubscribe: "Thank you for subscribing!",
+        messageSent: "Message sent successfully! We'll get back to you soon.",
+        checkoutRedirect: "Redirecting to checkout...",
+        cartEmpty: "Your cart is empty!"
     },
-    {
-        id: 2,
-        name: "Geometric Vase",
-        category: "home-decor",
-        price: 45.99,
-        oldPrice: 59.99,
-        rating: 4.5,
-        reviews: 89,
-        badge: "sale",
-        description: "Modern geometric vase with intricate patterns. Perfect for succulents or as a standalone decorative piece.",
-        gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
-        icon: "fa-vase"
-    },
-    {
-        id: 3,
-        name: "Mech Robot",
-        category: "figurines",
-        price: 129.99,
-        oldPrice: null,
-        rating: 5,
-        reviews: 67,
-        badge: "new",
-        description: "Fully articulated mech robot with movable joints. A masterpiece of 3D printing engineering.",
-        gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
-        icon: "fa-robot"
-    },
-    {
-        id: 4,
-        name: "Cable Organizer",
-        category: "gadgets",
-        price: 19.99,
-        oldPrice: null,
-        rating: 4,
-        reviews: 256,
-        badge: null,
-        description: "Keep your desk tidy with this elegant cable management solution. Fits all standard cables.",
-        gradient: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)",
-        icon: "fa-plug"
-    },
-    {
-        id: 5,
-        name: "Spiral Ring",
-        category: "jewelry",
-        price: 34.99,
-        oldPrice: null,
-        rating: 4.5,
-        reviews: 43,
-        badge: "new",
-        description: "Elegant spiral ring design printed in durable nylon. Available in multiple colors.",
-        gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
-        icon: "fa-ring"
-    },
-    {
-        id: 6,
-        name: "Phone Stand Pro",
-        category: "gadgets",
-        price: 24.99,
-        oldPrice: 29.99,
-        rating: 4.5,
-        reviews: 189,
-        badge: "sale",
-        description: "Adjustable phone stand with multiple viewing angles. Compatible with all smartphones.",
-        gradient: "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
-        icon: "fa-mobile-alt"
-    },
-    {
-        id: 7,
-        name: "Crystal Pendant",
-        category: "jewelry",
-        price: 49.99,
-        oldPrice: null,
-        rating: 5,
-        reviews: 78,
-        badge: "featured",
-        description: "Stunning crystal-inspired pendant with intricate internal geometry. A true conversation starter.",
-        gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-        icon: "fa-gem"
-    },
-    {
-        id: 8,
-        name: "Desktop Planter",
-        category: "home-decor",
-        price: 29.99,
-        oldPrice: null,
-        rating: 4,
-        reviews: 112,
-        badge: null,
-        description: "Self-watering desktop planter perfect for small succulents or air plants.",
-        gradient: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
-        icon: "fa-seedling"
-    },
-    {
-        id: 9,
-        name: "Knight Chess Set",
-        category: "figurines",
-        price: 199.99,
-        oldPrice: 249.99,
-        rating: 5,
-        reviews: 34,
-        badge: "sale",
-        description: "Complete medieval chess set with intricately detailed pieces. A collector's dream.",
-        gradient: "linear-gradient(135deg, #c471f5 0%, #fa71cd 100%)",
-        icon: "fa-chess"
-    },
-    {
-        id: 10,
-        name: "Headphone Hook",
-        category: "gadgets",
-        price: 14.99,
-        oldPrice: null,
-        rating: 4.5,
-        reviews: 342,
-        badge: null,
-        description: "Sleek under-desk headphone hook. Strong enough for the heaviest headphones.",
-        gradient: "linear-gradient(135deg, #f5af19 0%, #f12711 100%)",
-        icon: "fa-headphones"
-    },
-    {
-        id: 11,
-        name: "Moon Lamp",
-        category: "home-decor",
-        price: 79.99,
-        oldPrice: null,
-        rating: 5,
-        reviews: 156,
-        badge: "featured",
-        description: "Highly detailed moon replica with LED lighting. Perfect ambient lighting for any room.",
-        gradient: "linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%)",
-        icon: "fa-moon"
-    },
-    {
-        id: 12,
-        name: "Bracelet Collection",
-        category: "jewelry",
-        price: 59.99,
-        oldPrice: null,
-        rating: 4,
-        reviews: 67,
-        badge: "new",
-        description: "Set of 3 interlocking bracelets with unique patterns. Lightweight and comfortable.",
-        gradient: "linear-gradient(135deg, #ee9ca7 0%, #ffdde1 100%)",
-        icon: "fa-circle"
+    ro: {
+        // Products in Romanian
+        products: [
+            { id: 1, name: "Gardianul Dragon", category: "figurines", categoryLabel: "Figurine", description: "O figurină dragon cu detalii complexe, perfectă pentru colecționari și entuziaștii jocurilor de masă. Printată cu rășină premium pentru detalii maxime." },
+            { id: 2, name: "Vază Geometrică", category: "home-decor", categoryLabel: "Decorațiuni", description: "Vază geometrică modernă cu modele complexe. Perfectă pentru suculente sau ca piesă decorativă de sine stătătoare." },
+            { id: 3, name: "Robot Mech", category: "figurines", categoryLabel: "Figurine", description: "Robot mech complet articulat cu articulații mobile. O capodoperă a ingineriei de printare 3D." },
+            { id: 4, name: "Organizator Cabluri", category: "gadgets", categoryLabel: "Gadgeturi", description: "Menține biroul ordonat cu această soluție elegantă de gestionare a cablurilor. Se potrivește tuturor cablurilor standard." },
+            { id: 5, name: "Inel Spirală", category: "jewelry", categoryLabel: "Bijuterii", description: "Design elegant de inel spirală printat în nailon durabil. Disponibil în mai multe culori." },
+            { id: 6, name: "Suport Telefon Pro", category: "gadgets", categoryLabel: "Gadgeturi", description: "Suport de telefon reglabil cu mai multe unghiuri de vizualizare. Compatibil cu toate smartphone-urile." },
+            { id: 7, name: "Pandantiv Cristal", category: "jewelry", categoryLabel: "Bijuterii", description: "Pandantiv uimitor inspirat de cristal cu geometrie internă complexă. Un adevărat subiect de conversație." },
+            { id: 8, name: "Ghiveci Desktop", category: "home-decor", categoryLabel: "Decorațiuni", description: "Ghiveci de birou cu auto-udare, perfect pentru suculente mici sau plante aeriene." },
+            { id: 9, name: "Set Șah Cavaler", category: "figurines", categoryLabel: "Figurine", description: "Set complet de șah medieval cu piese detaliate complex. Visul oricărui colecționar." },
+            { id: 10, name: "Cârlig Căști", category: "gadgets", categoryLabel: "Gadgeturi", description: "Cârlig elegant pentru căști sub birou. Suficient de puternic pentru cele mai grele căști." },
+            { id: 11, name: "Lampă Lună", category: "home-decor", categoryLabel: "Decorațiuni", description: "Replică foarte detaliată a lunii cu iluminare LED. Iluminare ambientală perfectă pentru orice cameră." },
+            { id: 12, name: "Colecție Brățări", category: "jewelry", categoryLabel: "Bijuterii", description: "Set de 3 brățări interconectate cu modele unice. Ușoare și confortabile." }
+        ],
+        // UI Text
+        addToCart: "Adaugă în Coș",
+        quickView: "Vizualizare Rapidă",
+        addToWishlist: "Adaugă la Favorite",
+        reviews: "recenzii",
+        quantity: "Cantitate",
+        emptyCart: "Coșul tău este gol",
+        addedToCart: "adăugat în coș!",
+        removedFromCart: "Articol eliminat din coș",
+        addedToWishlist: "adăugat la favorite!",
+        thankYouSubscribe: "Mulțumim pentru abonare!",
+        messageSent: "Mesaj trimis cu succes! Vă vom răspunde în curând.",
+        checkoutRedirect: "Redirecționare către plată...",
+        cartEmpty: "Coșul tău este gol!"
     }
+};
+
+// Product Base Data (shared between languages)
+const productData = [
+    { id: 1, price: 89.99, oldPrice: null, rating: 5, reviews: 124, badge: "featured", gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)", icon: "fa-dragon" },
+    { id: 2, price: 45.99, oldPrice: 59.99, rating: 4.5, reviews: 89, badge: "sale", gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)", icon: "fa-vase" },
+    { id: 3, price: 129.99, oldPrice: null, rating: 5, reviews: 67, badge: "new", gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)", icon: "fa-robot" },
+    { id: 4, price: 19.99, oldPrice: null, rating: 4, reviews: 256, badge: null, gradient: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)", icon: "fa-plug" },
+    { id: 5, price: 34.99, oldPrice: null, rating: 4.5, reviews: 43, badge: "new", gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)", icon: "fa-ring" },
+    { id: 6, price: 24.99, oldPrice: 29.99, rating: 4.5, reviews: 189, badge: "sale", gradient: "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)", icon: "fa-mobile-alt" },
+    { id: 7, price: 49.99, oldPrice: null, rating: 5, reviews: 78, badge: "featured", gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)", icon: "fa-gem" },
+    { id: 8, price: 29.99, oldPrice: null, rating: 4, reviews: 112, badge: null, gradient: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)", icon: "fa-seedling" },
+    { id: 9, price: 199.99, oldPrice: 249.99, rating: 5, reviews: 34, badge: "sale", gradient: "linear-gradient(135deg, #c471f5 0%, #fa71cd 100%)", icon: "fa-chess" },
+    { id: 10, price: 14.99, oldPrice: null, rating: 4.5, reviews: 342, badge: null, gradient: "linear-gradient(135deg, #f5af19 0%, #f12711 100%)", icon: "fa-headphones" },
+    { id: 11, price: 79.99, oldPrice: null, rating: 5, reviews: 156, badge: "featured", gradient: "linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%)", icon: "fa-moon" },
+    { id: 12, price: 59.99, oldPrice: null, rating: 4, reviews: 67, badge: "new", gradient: "linear-gradient(135deg, #ee9ca7 0%, #ffdde1 100%)", icon: "fa-circle" }
 ];
+
+// Get merged products for current language
+function getProducts() {
+    const langProducts = translations[currentLanguage].products;
+    return langProducts.map(p => ({
+        ...p,
+        ...productData.find(pd => pd.id === p.id)
+    }));
+}
 
 // Cart State
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
@@ -168,6 +104,7 @@ let currentFilter = 'all';
 let displayedProducts = 8;
 
 // DOM Elements
+const preloader = document.getElementById('preloader');
 const navbar = document.getElementById('navbar');
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('nav-menu');
@@ -191,15 +128,178 @@ const testimonialSlider = document.getElementById('testimonial-slider');
 const testimonialDots = document.getElementById('testimonial-dots');
 const prevTestimonial = document.getElementById('prev-testimonial');
 const nextTestimonial = document.getElementById('next-testimonial');
+const particleCanvas = document.getElementById('particle-canvas');
 
+// ================================
 // Initialize
+// ================================
 document.addEventListener('DOMContentLoaded', () => {
+    // Hide preloader after content loads
+    setTimeout(() => {
+        preloader.classList.add('hidden');
+    }, 2000);
+    
+    initLanguage();
+    initParticles();
     renderProducts();
     updateCart();
     initTestimonials();
     initScrollAnimations();
     initStatCounters();
+    initLanguageSwitcher();
 });
+
+// ================================
+// Particle System
+// ================================
+function initParticles() {
+    const canvas = particleCanvas;
+    const ctx = canvas.getContext('2d');
+    
+    let particles = [];
+    const particleCount = 80;
+    
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    
+    resize();
+    window.addEventListener('resize', resize);
+    
+    class Particle {
+        constructor() {
+            this.reset();
+        }
+        
+        reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 0.5;
+            this.speedX = (Math.random() - 0.5) * 0.5;
+            this.speedY = (Math.random() - 0.5) * 0.5;
+            this.opacity = Math.random() * 0.5 + 0.1;
+            this.hue = Math.random() * 60 + 220; // Blue-purple range
+        }
+        
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            
+            if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+            if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+        }
+        
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = `hsla(${this.hue}, 70%, 60%, ${this.opacity})`;
+            ctx.fill();
+        }
+    }
+    
+    // Create particles
+    for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+    }
+    
+    // Draw connections
+    function drawConnections() {
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < 150) {
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(99, 102, 241, ${0.1 * (1 - distance / 150)})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+    
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        particles.forEach(particle => {
+            particle.update();
+            particle.draw();
+        });
+        
+        drawConnections();
+        requestAnimationFrame(animate);
+    }
+    
+    animate();
+}
+
+// ================================
+// Language Switcher
+// ================================
+function initLanguageSwitcher() {
+    const langBtns = document.querySelectorAll('.lang-btn');
+    
+    langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const lang = btn.dataset.lang;
+            if (lang !== currentLanguage) {
+                switchLanguage(lang);
+            }
+        });
+    });
+    
+    // Set initial active state
+    updateLanguageButtons();
+}
+
+function switchLanguage(lang) {
+    currentLanguage = lang;
+    localStorage.setItem('language', lang);
+    
+    updateLanguageButtons();
+    updatePageText();
+    renderProducts();
+    updateCart();
+}
+
+function updateLanguageButtons() {
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLanguage);
+    });
+}
+
+function initLanguage() {
+    updateLanguageButtons();
+    updatePageText();
+}
+
+function updatePageText() {
+    // Update all elements with data-en and data-ro attributes
+    document.querySelectorAll('[data-en]').forEach(el => {
+        const text = el.getAttribute(`data-${currentLanguage}`);
+        if (text) {
+            el.textContent = text;
+        }
+    });
+    
+    // Update placeholders
+    document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+        const placeholder = el.getAttribute(`data-placeholder-${currentLanguage}`);
+        if (placeholder) {
+            el.placeholder = placeholder;
+        }
+    });
+    
+    // Update page title
+    document.title = currentLanguage === 'ro' 
+        ? '3D Print Studio | Printuri 3D Premium Personalizate'
+        : '3D Print Studio | Premium Custom 3D Prints';
+}
 
 // ================================
 // Navigation
@@ -287,11 +387,13 @@ if (savedTheme) {
 // ================================
 
 function renderProducts() {
+    const products = getProducts();
     const filteredProducts = currentFilter === 'all' 
         ? products 
         : products.filter(p => p.category === currentFilter);
     
     const productsToShow = filteredProducts.slice(0, displayedProducts);
+    const t = translations[currentLanguage];
     
     productGrid.innerHTML = productsToShow.map(product => `
         <div class="product-card fade-in" data-category="${product.category}">
@@ -299,16 +401,16 @@ function renderProducts() {
                 <i class="fas ${product.icon}"></i>
                 ${product.badge ? `<span class="product-badge ${product.badge}">${product.badge}</span>` : ''}
                 <div class="product-actions">
-                    <button class="product-action-btn" onclick="openQuickView(${product.id})" title="Quick View">
+                    <button class="product-action-btn" onclick="openQuickView(${product.id})" title="${t.quickView}">
                         <i class="fas fa-eye"></i>
                     </button>
-                    <button class="product-action-btn" onclick="addToWishlist(${product.id})" title="Add to Wishlist">
+                    <button class="product-action-btn" onclick="addToWishlist(${product.id})" title="${t.addToWishlist}">
                         <i class="fas fa-heart"></i>
                     </button>
                 </div>
             </div>
             <div class="product-info">
-                <span class="product-category">${product.category.replace('-', ' ')}</span>
+                <span class="product-category">${product.categoryLabel}</span>
                 <h3 class="product-name">${product.name}</h3>
                 <div class="product-rating">
                     ${generateStars(product.rating)}
@@ -319,7 +421,7 @@ function renderProducts() {
                         <span class="price">$${product.price.toFixed(2)}</span>
                         ${product.oldPrice ? `<span class="old-price">$${product.oldPrice.toFixed(2)}</span>` : ''}
                     </div>
-                    <button class="add-to-cart" onclick="addToCart(${product.id})" title="Add to Cart">
+                    <button class="add-to-cart" onclick="addToCart(${product.id})" title="${t.addToCart}">
                         <i class="fas fa-plus"></i>
                     </button>
                 </div>
@@ -380,8 +482,10 @@ loadMoreBtn.addEventListener('click', () => {
 // ================================
 
 function addToCart(productId) {
+    const products = getProducts();
     const product = products.find(p => p.id === productId);
     const existingItem = cart.find(item => item.id === productId);
+    const t = translations[currentLanguage];
 
     if (existingItem) {
         existingItem.quantity++;
@@ -390,13 +494,14 @@ function addToCart(productId) {
     }
 
     updateCart();
-    showToast('success', `${product.name} added to cart!`);
+    showToast('success', `${product.name} ${t.addedToCart}`);
 }
 
 function removeFromCart(productId) {
+    const t = translations[currentLanguage];
     cart = cart.filter(item => item.id !== productId);
     updateCart();
-    showToast('info', 'Item removed from cart');
+    showToast('info', t.removedFromCart);
 }
 
 function updateQuantity(productId, change) {
@@ -413,6 +518,7 @@ function updateQuantity(productId, change) {
 
 function updateCart() {
     localStorage.setItem('cart', JSON.stringify(cart));
+    const t = translations[currentLanguage];
     
     // Update cart count
     const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -423,29 +529,35 @@ function updateCart() {
         cartItems.innerHTML = `
             <div class="empty-cart">
                 <i class="fas fa-shopping-cart"></i>
-                <p>Your cart is empty</p>
+                <p>${t.emptyCart}</p>
             </div>
         `;
     } else {
-        cartItems.innerHTML = cart.map(item => `
-            <div class="cart-item">
-                <div class="cart-item-image" style="background: ${item.gradient}">
-                    <i class="fas ${item.icon}"></i>
-                </div>
-                <div class="cart-item-info">
-                    <h4 class="cart-item-name">${item.name}</h4>
-                    <p class="cart-item-price">$${item.price.toFixed(2)}</p>
-                    <div class="cart-item-quantity">
-                        <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
-                        <span>${item.quantity}</span>
-                        <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+        // Get translated product names
+        const products = getProducts();
+        cartItems.innerHTML = cart.map(item => {
+            const product = products.find(p => p.id === item.id);
+            const name = product ? product.name : item.name;
+            return `
+                <div class="cart-item">
+                    <div class="cart-item-image" style="background: ${item.gradient}">
+                        <i class="fas ${item.icon}"></i>
                     </div>
+                    <div class="cart-item-info">
+                        <h4 class="cart-item-name">${name}</h4>
+                        <p class="cart-item-price">$${item.price.toFixed(2)}</p>
+                        <div class="cart-item-quantity">
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
                 </div>
-                <button class="remove-item" onclick="removeFromCart(${item.id})">
-                    <i class="fas fa-trash"></i>
-                </button>
-            </div>
-        `).join('');
+            `;
+        }).join('');
     }
 
     // Update total
@@ -471,12 +583,12 @@ cartOverlay.addEventListener('click', () => {
 
 // Checkout
 document.getElementById('checkout-btn').addEventListener('click', () => {
+    const t = translations[currentLanguage];
     if (cart.length === 0) {
-        showToast('error', 'Your cart is empty!');
+        showToast('error', t.cartEmpty);
         return;
     }
-    showToast('success', 'Redirecting to checkout...');
-    // Here you would redirect to checkout page
+    showToast('success', t.checkoutRedirect);
 });
 
 // ================================
@@ -484,7 +596,9 @@ document.getElementById('checkout-btn').addEventListener('click', () => {
 // ================================
 
 function openQuickView(productId) {
+    const products = getProducts();
     const product = products.find(p => p.id === productId);
+    const t = translations[currentLanguage];
     
     modalBody.innerHTML = `
         <div class="quick-view-grid">
@@ -492,11 +606,11 @@ function openQuickView(productId) {
                 <i class="fas ${product.icon}"></i>
             </div>
             <div class="quick-view-info">
-                <span class="product-category">${product.category.replace('-', ' ')}</span>
+                <span class="product-category">${product.categoryLabel}</span>
                 <h2>${product.name}</h2>
                 <div class="product-rating">
                     ${generateStars(product.rating)}
-                    <span>(${product.reviews} reviews)</span>
+                    <span>(${product.reviews} ${t.reviews})</span>
                 </div>
                 <div class="product-price">
                     <span class="price">$${product.price.toFixed(2)}</span>
@@ -504,7 +618,7 @@ function openQuickView(productId) {
                 </div>
                 <p>${product.description}</p>
                 <div class="quantity-selector">
-                    <label>Quantity:</label>
+                    <label>${t.quantity}:</label>
                     <div class="quantity-input">
                         <button onclick="decreaseModalQty()">-</button>
                         <span id="modal-qty">1</span>
@@ -513,7 +627,7 @@ function openQuickView(productId) {
                 </div>
                 <button class="btn btn-primary btn-full" onclick="addToCartFromModal(${product.id})">
                     <i class="fas fa-shopping-cart"></i>
-                    <span>Add to Cart</span>
+                    <span>${t.addToCart}</span>
                 </button>
             </div>
         </div>
@@ -537,8 +651,10 @@ function decreaseModalQty() {
 }
 
 function addToCartFromModal(productId) {
+    const products = getProducts();
     const product = products.find(p => p.id === productId);
     const existingItem = cart.find(item => item.id === productId);
+    const t = translations[currentLanguage];
 
     if (existingItem) {
         existingItem.quantity += modalQuantity;
@@ -547,7 +663,7 @@ function addToCartFromModal(productId) {
     }
 
     updateCart();
-    showToast('success', `${modalQuantity} x ${product.name} added to cart!`);
+    showToast('success', `${modalQuantity} x ${product.name} ${t.addedToCart}`);
     closeModal();
     modalQuantity = 1;
 }
@@ -566,8 +682,10 @@ modal.addEventListener('click', (e) => {
 // ================================
 
 function addToWishlist(productId) {
+    const products = getProducts();
     const product = products.find(p => p.id === productId);
-    showToast('success', `${product.name} added to wishlist!`);
+    const t = translations[currentLanguage];
+    showToast('success', `${product.name} ${t.addedToWishlist}`);
 }
 
 // ================================
@@ -705,14 +823,16 @@ function animateCounter(element, target) {
 // Newsletter Form
 document.getElementById('newsletter-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    showToast('success', 'Thank you for subscribing!');
+    const t = translations[currentLanguage];
+    showToast('success', t.thankYouSubscribe);
     e.target.reset();
 });
 
 // Contact Form
 document.getElementById('contact-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    showToast('success', 'Message sent successfully! We\'ll get back to you soon.');
+    const t = translations[currentLanguage];
+    showToast('success', t.messageSent);
     e.target.reset();
 });
 
@@ -777,4 +897,23 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-console.log('🎨 3D Print Studio loaded successfully!');
+// ================================
+// Mouse Parallax Effect on Hero
+// ================================
+
+const heroVisual = document.querySelector('.hero-visual');
+if (heroVisual) {
+    document.addEventListener('mousemove', (e) => {
+        const { clientX, clientY } = e;
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+        
+        const moveX = (clientX - centerX) / 50;
+        const moveY = (clientY - centerY) / 50;
+        
+        heroVisual.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    });
+}
+
+console.log('🎨 3D Print Studio Enhanced loaded successfully!');
+console.log(`🌐 Current language: ${currentLanguage.toUpperCase()}`);

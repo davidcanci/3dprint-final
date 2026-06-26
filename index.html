@@ -9,6 +9,29 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-cube">
+                <div class="cube-face front"></div>
+                <div class="cube-face back"></div>
+                <div class="cube-face right"></div>
+                <div class="cube-face left"></div>
+                <div class="cube-face top"></div>
+                <div class="cube-face bottom"></div>
+            </div>
+            <div class="preloader-text">
+                <span data-en="Loading" data-ro="Se încarcă">Loading</span>
+                <div class="loading-dots">
+                    <span>.</span><span>.</span><span>.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+
     <!-- Animated Background -->
     <div class="bg-animation">
         <div class="cube"></div>
@@ -16,26 +39,42 @@
         <div class="cube"></div>
         <div class="cube"></div>
         <div class="cube"></div>
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
     </div>
 
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#" class="logo">
-                <i class="fas fa-cube"></i>
+                <div class="logo-3d">
+                    <i class="fas fa-cube"></i>
+                </div>
                 <span>3D Print<span class="accent">Studio</span></span>
             </a>
             
             <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#products" class="nav-link">Products</a></li>
-                <li><a href="#services" class="nav-link">Services</a></li>
-                <li><a href="#gallery" class="nav-link">Gallery</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#home" class="nav-link active" data-en="Home" data-ro="Acasă">Home</a></li>
+                <li><a href="#products" class="nav-link" data-en="Products" data-ro="Produse">Products</a></li>
+                <li><a href="#services" class="nav-link" data-en="Services" data-ro="Servicii">Services</a></li>
+                <li><a href="#gallery" class="nav-link" data-en="Gallery" data-ro="Galerie">Gallery</a></li>
+                <li><a href="#about" class="nav-link" data-en="About" data-ro="Despre">About</a></li>
+                <li><a href="#contact" class="nav-link" data-en="Contact" data-ro="Contact">Contact</a></li>
             </ul>
 
             <div class="nav-actions">
+                <!-- Language Switcher -->
+                <div class="language-switcher" id="language-switcher">
+                    <button class="lang-btn active" data-lang="en">
+                        <span class="flag">🇬🇧</span>
+                        <span>EN</span>
+                    </button>
+                    <button class="lang-btn" data-lang="ro">
+                        <span class="flag">🇷🇴</span>
+                        <span>RO</span>
+                    </button>
+                </div>
                 <button class="cart-btn" id="cart-btn">
                     <i class="fas fa-shopping-cart"></i>
                     <span class="cart-count" id="cart-count">0</span>
@@ -53,57 +92,226 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section - Enhanced -->
     <section class="hero" id="home">
+        <!-- Animated Grid Background -->
+        <div class="hero-grid"></div>
+        
         <div class="hero-content">
             <div class="hero-text">
-                <span class="hero-badge">Premium Quality</span>
+                <div class="hero-badge-wrapper">
+                    <span class="hero-badge">
+                        <span class="badge-icon"><i class="fas fa-star"></i></span>
+                        <span data-en="Premium Quality" data-ro="Calitate Premium">Premium Quality</span>
+                    </span>
+                    <span class="hero-badge secondary">
+                        <span class="badge-icon"><i class="fas fa-truck"></i></span>
+                        <span data-en="Free Shipping" data-ro="Livrare Gratuită">Free Shipping</span>
+                    </span>
+                </div>
                 <h1 class="hero-title">
-                    Transform Your Ideas Into 
-                    <span class="gradient-text">Reality</span>
+                    <span class="title-line" data-en="Transform Your Ideas" data-ro="Transformă-ți Ideile">Transform Your Ideas</span>
+                    <span class="title-line">
+                        <span data-en="Into" data-ro="În">Into</span> 
+                        <span class="gradient-text animated-gradient" data-en="Reality" data-ro="Realitate">Reality</span>
+                    </span>
                 </h1>
-                <p class="hero-description">
-                    Experience the future of manufacturing with our state-of-the-art 3D printing services. 
-                    From concept to creation, we bring your imagination to life.
+                <p class="hero-description" data-en="Experience the future of manufacturing with our state-of-the-art 3D printing services. From concept to creation, we bring your imagination to life with precision and passion." data-ro="Experimentează viitorul fabricației cu serviciile noastre de ultimă generație de printare 3D. De la concept la creație, aducem imaginația ta la viață cu precizie și pasiune.">
+                    Experience the future of manufacturing with our state-of-the-art 3D printing services. From concept to creation, we bring your imagination to life with precision and passion.
                 </p>
                 <div class="hero-buttons">
-                    <a href="#products" class="btn btn-primary">
-                        <span>Shop Now</span>
+                    <a href="#products" class="btn btn-primary btn-glow">
+                        <span data-en="Shop Now" data-ro="Cumpără Acum">Shop Now</span>
                         <i class="fas fa-arrow-right"></i>
+                        <div class="btn-particles"></div>
                     </a>
-                    <a href="#services" class="btn btn-secondary">
-                        <span>Custom Orders</span>
+                    <a href="#services" class="btn btn-secondary btn-outline">
+                        <span data-en="Custom Orders" data-ro="Comenzi Personalizate">Custom Orders</span>
+                        <div class="btn-shine"></div>
+                    </a>
+                    <a href="#contact" class="btn btn-tertiary">
+                        <i class="fas fa-play-circle"></i>
+                        <span data-en="Watch Demo" data-ro="Vezi Demo">Watch Demo</span>
                     </a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
-                        <span class="stat-number" data-target="500">0</span>+
-                        <span class="stat-label">Products</span>
+                        <div class="stat-icon"><i class="fas fa-box"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-number" data-target="500">0</span>+
+                            <span class="stat-label" data-en="Products" data-ro="Produse">Products</span>
+                        </div>
                     </div>
                     <div class="stat">
-                        <span class="stat-number" data-target="2000">0</span>+
-                        <span class="stat-label">Happy Clients</span>
+                        <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-number" data-target="2000">0</span>+
+                            <span class="stat-label" data-en="Happy Clients" data-ro="Clienți Mulțumiți">Happy Clients</span>
+                        </div>
                     </div>
                     <div class="stat">
-                        <span class="stat-number" data-target="50">0</span>+
-                        <span class="stat-label">Materials</span>
+                        <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                        <div class="stat-content">
+                            <span class="stat-number" data-target="50">0</span>+
+                            <span class="stat-label" data-en="Materials" data-ro="Materiale">Materials</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Trust Badges -->
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span data-en="Secure Payment" data-ro="Plată Securizată">Secure Payment</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-undo"></i>
+                        <span data-en="30 Day Returns" data-ro="Returnare 30 Zile">30 Day Returns</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="fas fa-headset"></i>
+                        <span data-en="24/7 Support" data-ro="Suport 24/7">24/7 Support</span>
                     </div>
                 </div>
             </div>
+            
+            <!-- Advanced 3D Printer Animation -->
             <div class="hero-visual">
-                <div class="floating-3d">
-                    <div class="printer-model">
-                        <div class="printer-base"></div>
-                        <div class="printer-arm"></div>
-                        <div class="printer-head"></div>
-                        <div class="print-object"></div>
+                <div class="printer-scene">
+                    <!-- Glow Effects -->
+                    <div class="glow-ring ring-1"></div>
+                    <div class="glow-ring ring-2"></div>
+                    <div class="glow-ring ring-3"></div>
+                    
+                    <!-- 3D Printer -->
+                    <div class="printer-3d">
+                        <!-- Printer Frame -->
+                        <div class="printer-frame">
+                            <div class="frame-vertical left"></div>
+                            <div class="frame-vertical right"></div>
+                            <div class="frame-horizontal top"></div>
+                            <div class="frame-horizontal bottom"></div>
+                        </div>
+                        
+                        <!-- Print Bed -->
+                        <div class="print-bed">
+                            <div class="bed-surface">
+                                <div class="bed-grid"></div>
+                            </div>
+                            <div class="bed-glow"></div>
+                        </div>
+                        
+                        <!-- X-Axis Rail -->
+                        <div class="x-axis">
+                            <div class="x-rail"></div>
+                            <div class="x-carriage">
+                                <!-- Print Head -->
+                                <div class="print-head">
+                                    <div class="head-body"></div>
+                                    <div class="nozzle">
+                                        <div class="nozzle-tip"></div>
+                                        <div class="filament-stream"></div>
+                                    </div>
+                                    <div class="head-fan"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Currently Printing Object -->
+                        <div class="printing-object">
+                            <div class="layer layer-1"></div>
+                            <div class="layer layer-2"></div>
+                            <div class="layer layer-3"></div>
+                            <div class="layer layer-4"></div>
+                            <div class="layer layer-5"></div>
+                            <div class="layer layer-6"></div>
+                            <div class="layer layer-7"></div>
+                            <div class="layer layer-8"></div>
+                        </div>
+                        
+                        <!-- Control Panel -->
+                        <div class="control-panel">
+                            <div class="screen">
+                                <div class="screen-content">
+                                    <span class="progress-text">78%</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="led-indicators">
+                                <div class="led green"></div>
+                                <div class="led blue blink"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Filament Spool -->
+                        <div class="filament-spool">
+                            <div class="spool-holder"></div>
+                            <div class="spool">
+                                <div class="spool-inner"></div>
+                            </div>
+                            <div class="filament-line"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Elements -->
+                    <div class="floating-elements">
+                        <div class="float-element cube">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="float-element gear">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="float-element layer">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="float-element star">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Tech Lines -->
+                    <svg class="tech-lines" viewBox="0 0 400 400">
+                        <path class="tech-line line-1" d="M0,200 Q100,150 200,200 T400,200" />
+                        <path class="tech-line line-2" d="M0,220 Q100,270 200,220 T400,220" />
+                        <circle class="tech-dot" cx="100" cy="175" r="3" />
+                        <circle class="tech-dot" cx="300" cy="225" r="3" />
+                    </svg>
+                </div>
+                
+                <!-- Info Cards -->
+                <div class="hero-info-cards">
+                    <div class="info-card card-1">
+                        <div class="card-icon"><i class="fas fa-clock"></i></div>
+                        <div class="card-content">
+                            <span class="card-value">24h</span>
+                            <span class="card-label" data-en="Fast Delivery" data-ro="Livrare Rapidă">Fast Delivery</span>
+                        </div>
+                    </div>
+                    <div class="info-card card-2">
+                        <div class="card-icon"><i class="fas fa-award"></i></div>
+                        <div class="card-content">
+                            <span class="card-value">4.9★</span>
+                            <span class="card-label" data-en="Top Rated" data-ro="Top Evaluat">Top Rated</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+        
         <div class="scroll-indicator">
-            <span>Scroll Down</span>
-            <i class="fas fa-chevron-down"></i>
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span data-en="Scroll Down" data-ro="Derulează">Scroll Down</span>
+        </div>
+        
+        <!-- Decorative Elements -->
+        <div class="hero-decoration">
+            <div class="deco-circle circle-1"></div>
+            <div class="deco-circle circle-2"></div>
+            <div class="deco-line line-1"></div>
+            <div class="deco-line line-2"></div>
         </div>
     </section>
 
@@ -111,41 +319,41 @@
     <section class="categories" id="categories">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">Categories</span>
-                <h2 class="section-title">Explore Our Collections</h2>
+                <span class="section-badge" data-en="Categories" data-ro="Categorii">Categories</span>
+                <h2 class="section-title" data-en="Explore Our Collections" data-ro="Explorează Colecțiile Noastre">Explore Our Collections</h2>
             </div>
             <div class="category-grid">
                 <div class="category-card" data-category="figurines">
                     <div class="category-icon">
                         <i class="fas fa-chess-knight"></i>
                     </div>
-                    <h3>Figurines</h3>
-                    <p>Custom characters & collectibles</p>
-                    <span class="category-count">120+ items</span>
+                    <h3 data-en="Figurines" data-ro="Figurine">Figurines</h3>
+                    <p data-en="Custom characters & collectibles" data-ro="Personaje personalizate și colecționabile">Custom characters & collectibles</p>
+                    <span class="category-count">120+ <span data-en="items" data-ro="articole">items</span></span>
                 </div>
                 <div class="category-card" data-category="home-decor">
                     <div class="category-icon">
                         <i class="fas fa-home"></i>
                     </div>
-                    <h3>Home Decor</h3>
-                    <p>Modern artistic pieces</p>
-                    <span class="category-count">85+ items</span>
+                    <h3 data-en="Home Decor" data-ro="Decorațiuni Casă">Home Decor</h3>
+                    <p data-en="Modern artistic pieces" data-ro="Piese artistice moderne">Modern artistic pieces</p>
+                    <span class="category-count">85+ <span data-en="items" data-ro="articole">items</span></span>
                 </div>
                 <div class="category-card" data-category="gadgets">
                     <div class="category-icon">
                         <i class="fas fa-cogs"></i>
                     </div>
-                    <h3>Gadgets</h3>
-                    <p>Functional & innovative</p>
-                    <span class="category-count">95+ items</span>
+                    <h3 data-en="Gadgets" data-ro="Gadgeturi">Gadgets</h3>
+                    <p data-en="Functional & innovative" data-ro="Funcționale și inovatoare">Functional & innovative</p>
+                    <span class="category-count">95+ <span data-en="items" data-ro="articole">items</span></span>
                 </div>
                 <div class="category-card" data-category="jewelry">
                     <div class="category-icon">
                         <i class="fas fa-gem"></i>
                     </div>
-                    <h3>Jewelry</h3>
-                    <p>Unique wearable art</p>
-                    <span class="category-count">60+ items</span>
+                    <h3 data-en="Jewelry" data-ro="Bijuterii">Jewelry</h3>
+                    <p data-en="Unique wearable art" data-ro="Artă unică purtabilă">Unique wearable art</p>
+                    <span class="category-count">60+ <span data-en="items" data-ro="articole">items</span></span>
                 </div>
             </div>
         </div>
@@ -155,17 +363,17 @@
     <section class="products" id="products">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">Shop</span>
-                <h2 class="section-title">Featured Products</h2>
-                <p class="section-subtitle">Handcrafted with precision, designed with passion</p>
+                <span class="section-badge" data-en="Shop" data-ro="Magazin">Shop</span>
+                <h2 class="section-title" data-en="Featured Products" data-ro="Produse Recomandate">Featured Products</h2>
+                <p class="section-subtitle" data-en="Handcrafted with precision, designed with passion" data-ro="Create manual cu precizie, proiectate cu pasiune">Handcrafted with precision, designed with passion</p>
             </div>
             
             <div class="product-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="figurines">Figurines</button>
-                <button class="filter-btn" data-filter="home-decor">Home Decor</button>
-                <button class="filter-btn" data-filter="gadgets">Gadgets</button>
-                <button class="filter-btn" data-filter="jewelry">Jewelry</button>
+                <button class="filter-btn active" data-filter="all" data-en="All" data-ro="Toate">All</button>
+                <button class="filter-btn" data-filter="figurines" data-en="Figurines" data-ro="Figurine">Figurines</button>
+                <button class="filter-btn" data-filter="home-decor" data-en="Home Decor" data-ro="Decorațiuni">Home Decor</button>
+                <button class="filter-btn" data-filter="gadgets" data-en="Gadgets" data-ro="Gadgeturi">Gadgets</button>
+                <button class="filter-btn" data-filter="jewelry" data-en="Jewelry" data-ro="Bijuterii">Jewelry</button>
             </div>
 
             <div class="product-grid" id="product-grid">
@@ -174,7 +382,7 @@
 
             <div class="load-more">
                 <button class="btn btn-primary" id="load-more">
-                    <span>Load More Products</span>
+                    <span data-en="Load More Products" data-ro="Încarcă Mai Multe Produse">Load More Products</span>
                     <i class="fas fa-plus"></i>
                 </button>
             </div>
@@ -185,42 +393,42 @@
     <section class="services" id="services">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">Services</span>
-                <h2 class="section-title">What We Offer</h2>
+                <span class="section-badge" data-en="Services" data-ro="Servicii">Services</span>
+                <h2 class="section-title" data-en="What We Offer" data-ro="Ce Oferim">What We Offer</h2>
             </div>
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-pencil-ruler"></i>
                     </div>
-                    <h3>Custom Design</h3>
-                    <p>Share your idea and we'll create a unique 3D model tailored to your vision.</p>
-                    <a href="#contact" class="service-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+                    <h3 data-en="Custom Design" data-ro="Design Personalizat">Custom Design</h3>
+                    <p data-en="Share your idea and we'll create a unique 3D model tailored to your vision." data-ro="Împărtășește-ți ideea și vom crea un model 3D unic adaptat viziunii tale.">Share your idea and we'll create a unique 3D model tailored to your vision.</p>
+                    <a href="#contact" class="service-link"><span data-en="Get Quote" data-ro="Cere Ofertă">Get Quote</span> <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="service-card featured">
-                    <div class="featured-badge">Popular</div>
+                    <div class="featured-badge" data-en="Popular" data-ro="Popular">Popular</div>
                     <div class="service-icon">
                         <i class="fas fa-print"></i>
                     </div>
-                    <h3>Print Your Model</h3>
-                    <p>Send us your STL file and we'll print it with premium materials.</p>
-                    <a href="#contact" class="service-link">Upload File <i class="fas fa-arrow-right"></i></a>
+                    <h3 data-en="Print Your Model" data-ro="Printează-ți Modelul">Print Your Model</h3>
+                    <p data-en="Send us your STL file and we'll print it with premium materials." data-ro="Trimite-ne fișierul STL și îl vom printa cu materiale premium.">Send us your STL file and we'll print it with premium materials.</p>
+                    <a href="#contact" class="service-link"><span data-en="Upload File" data-ro="Încarcă Fișier">Upload File</span> <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-palette"></i>
                     </div>
-                    <h3>Painting Service</h3>
-                    <p>Professional hand-painting for your prints with stunning finishes.</p>
-                    <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    <h3 data-en="Painting Service" data-ro="Serviciu de Vopsire">Painting Service</h3>
+                    <p data-en="Professional hand-painting for your prints with stunning finishes." data-ro="Vopsire manuală profesională pentru printurile tale cu finisaje uimitoare.">Professional hand-painting for your prints with stunning finishes.</p>
+                    <a href="#contact" class="service-link"><span data-en="Learn More" data-ro="Află Mai Mult">Learn More</span> <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="service-card">
                     <div class="service-icon">
                         <i class="fas fa-industry"></i>
                     </div>
-                    <h3>Bulk Orders</h3>
-                    <p>Large quantity orders with competitive pricing for businesses.</p>
-                    <a href="#contact" class="service-link">Contact Us <i class="fas fa-arrow-right"></i></a>
+                    <h3 data-en="Bulk Orders" data-ro="Comenzi en Gros">Bulk Orders</h3>
+                    <p data-en="Large quantity orders with competitive pricing for businesses." data-ro="Comenzi în cantități mari cu prețuri competitive pentru afaceri.">Large quantity orders with competitive pricing for businesses.</p>
+                    <a href="#contact" class="service-link"><span data-en="Contact Us" data-ro="Contactează-ne">Contact Us</span> <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -230,8 +438,8 @@
     <section class="gallery" id="gallery">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">Portfolio</span>
-                <h2 class="section-title">Our Work</h2>
+                <span class="section-badge" data-en="Portfolio" data-ro="Portofoliu">Portfolio</span>
+                <h2 class="section-title" data-en="Our Work" data-ro="Lucrările Noastre">Our Work</h2>
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item large">
@@ -239,8 +447,8 @@
                         <i class="fas fa-dragon"></i>
                     </div>
                     <div class="gallery-overlay">
-                        <h4>Dragon Sculpture</h4>
-                        <p>Fantasy Collection</p>
+                        <h4 data-en="Dragon Sculpture" data-ro="Sculptură Dragon">Dragon Sculpture</h4>
+                        <p data-en="Fantasy Collection" data-ro="Colecția Fantezie">Fantasy Collection</p>
                     </div>
                 </div>
                 <div class="gallery-item">
@@ -248,8 +456,8 @@
                         <i class="fas fa-city"></i>
                     </div>
                     <div class="gallery-overlay">
-                        <h4>City Model</h4>
-                        <p>Architecture Series</p>
+                        <h4 data-en="City Model" data-ro="Model Oraș">City Model</h4>
+                        <p data-en="Architecture Series" data-ro="Seria Arhitectură">Architecture Series</p>
                     </div>
                 </div>
                 <div class="gallery-item">
@@ -257,8 +465,8 @@
                         <i class="fas fa-robot"></i>
                     </div>
                     <div class="gallery-overlay">
-                        <h4>Robot Figure</h4>
-                        <p>Sci-Fi Collection</p>
+                        <h4 data-en="Robot Figure" data-ro="Figură Robot">Robot Figure</h4>
+                        <p data-en="Sci-Fi Collection" data-ro="Colecția Sci-Fi">Sci-Fi Collection</p>
                     </div>
                 </div>
                 <div class="gallery-item">
@@ -266,8 +474,8 @@
                         <i class="fas fa-leaf"></i>
                     </div>
                     <div class="gallery-overlay">
-                        <h4>Planter Pot</h4>
-                        <p>Home Decor</p>
+                        <h4 data-en="Planter Pot" data-ro="Ghiveci">Planter Pot</h4>
+                        <p data-en="Home Decor" data-ro="Decorațiuni Casă">Home Decor</p>
                     </div>
                 </div>
                 <div class="gallery-item large">
@@ -275,8 +483,8 @@
                         <i class="fas fa-crown"></i>
                     </div>
                     <div class="gallery-overlay">
-                        <h4>Royal Crown</h4>
-                        <p>Jewelry Line</p>
+                        <h4 data-en="Royal Crown" data-ro="Coroană Regală">Royal Crown</h4>
+                        <p data-en="Jewelry Line" data-ro="Linia Bijuterii">Jewelry Line</p>
                     </div>
                 </div>
                 <div class="gallery-item">
@@ -284,8 +492,8 @@
                         <i class="fas fa-gamepad"></i>
                     </div>
                     <div class="gallery-overlay">
-                        <h4>Game Controller Stand</h4>
-                        <p>Gaming Accessories</p>
+                        <h4 data-en="Game Controller Stand" data-ro="Suport Controller">Game Controller Stand</h4>
+                        <p data-en="Gaming Accessories" data-ro="Accesorii Gaming">Gaming Accessories</p>
                     </div>
                 </div>
             </div>
@@ -296,8 +504,8 @@
     <section class="testimonials">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">Reviews</span>
-                <h2 class="section-title">What Our Clients Say</h2>
+                <span class="section-badge" data-en="Reviews" data-ro="Recenzii">Reviews</span>
+                <h2 class="section-title" data-en="What Our Clients Say" data-ro="Ce Spun Clienții Noștri">What Our Clients Say</h2>
             </div>
             <div class="testimonial-slider" id="testimonial-slider">
                 <div class="testimonial-card active">
@@ -309,12 +517,12 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star"></i>
                         </div>
-                        <p>"Absolutely stunning quality! The detail on my custom figurine was beyond expectations. Will definitely order again!"</p>
+                        <p data-en="Absolutely stunning quality! The detail on my custom figurine was beyond expectations. Will definitely order again!" data-ro="Calitate absolut uimitoare! Detaliile de pe figurina mea personalizată au depășit așteptările. Voi comanda cu siguranță din nou!">"Absolutely stunning quality! The detail on my custom figurine was beyond expectations. Will definitely order again!"</p>
                         <div class="testimonial-author">
                             <div class="author-avatar">JD</div>
                             <div class="author-info">
                                 <h5>John Doe</h5>
-                                <span>Collector</span>
+                                <span data-en="Collector" data-ro="Colecționar">Collector</span>
                             </div>
                         </div>
                     </div>
@@ -328,12 +536,12 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star"></i>
                         </div>
-                        <p>"Fast shipping, excellent communication, and the prints are flawless. This is my go-to shop for all 3D printed items!"</p>
+                        <p data-en="Fast shipping, excellent communication, and the prints are flawless. This is my go-to shop for all 3D printed items!" data-ro="Livrare rapidă, comunicare excelentă, și printurile sunt impecabile. Acesta este magazinul meu preferat pentru toate articolele printate 3D!">"Fast shipping, excellent communication, and the prints are flawless. This is my go-to shop for all 3D printed items!"</p>
                         <div class="testimonial-author">
                             <div class="author-avatar">SM</div>
                             <div class="author-info">
                                 <h5>Sarah Miller</h5>
-                                <span>Interior Designer</span>
+                                <span data-en="Interior Designer" data-ro="Designer Interior">Interior Designer</span>
                             </div>
                         </div>
                     </div>
@@ -347,12 +555,12 @@
                             <i class="fas fa-star"></i>
                             <i class="fas fa-star-half-alt"></i>
                         </div>
-                        <p>"The custom design service is incredible. They brought my concept to life exactly as I imagined. Highly professional team!"</p>
+                        <p data-en="The custom design service is incredible. They brought my concept to life exactly as I imagined. Highly professional team!" data-ro="Serviciul de design personalizat este incredibil. Au adus conceptul meu la viață exact așa cum mi-am imaginat. Echipă foarte profesionistă!">"The custom design service is incredible. They brought my concept to life exactly as I imagined. Highly professional team!"</p>
                         <div class="testimonial-author">
                             <div class="author-avatar">MK</div>
                             <div class="author-info">
                                 <h5>Mike Kim</h5>
-                                <span>Game Developer</span>
+                                <span data-en="Game Developer" data-ro="Dezvoltator Jocuri">Game Developer</span>
                             </div>
                         </div>
                     </div>
@@ -383,33 +591,33 @@
                     </div>
                     <div class="experience-badge">
                         <span class="years">5+</span>
-                        <span class="text">Years of Excellence</span>
+                        <span class="text" data-en="Years of Excellence" data-ro="Ani de Excelență">Years of Excellence</span>
                     </div>
                 </div>
                 <div class="about-content">
-                    <span class="section-badge">About Us</span>
-                    <h2 class="section-title">Crafting the Future, Layer by Layer</h2>
-                    <p>We are a passionate team of designers, engineers, and artists dedicated to pushing the boundaries of 3D printing technology. Our mission is to make high-quality custom prints accessible to everyone.</p>
+                    <span class="section-badge" data-en="About Us" data-ro="Despre Noi">About Us</span>
+                    <h2 class="section-title" data-en="Crafting the Future, Layer by Layer" data-ro="Construim Viitorul, Strat cu Strat">Crafting the Future, Layer by Layer</h2>
+                    <p data-en="We are a passionate team of designers, engineers, and artists dedicated to pushing the boundaries of 3D printing technology. Our mission is to make high-quality custom prints accessible to everyone." data-ro="Suntem o echipă pasionată de designeri, ingineri și artiști dedicați să depășească limitele tehnologiei de printare 3D. Misiunea noastră este să facem printurile personalizate de înaltă calitate accesibile tuturor.">We are a passionate team of designers, engineers, and artists dedicated to pushing the boundaries of 3D printing technology. Our mission is to make high-quality custom prints accessible to everyone.</p>
                     <div class="about-features">
                         <div class="feature">
                             <i class="fas fa-check-circle"></i>
-                            <span>Premium Quality Materials</span>
+                            <span data-en="Premium Quality Materials" data-ro="Materiale de Calitate Premium">Premium Quality Materials</span>
                         </div>
                         <div class="feature">
                             <i class="fas fa-check-circle"></i>
-                            <span>Fast Turnaround Time</span>
+                            <span data-en="Fast Turnaround Time" data-ro="Timp Rapid de Execuție">Fast Turnaround Time</span>
                         </div>
                         <div class="feature">
                             <i class="fas fa-check-circle"></i>
-                            <span>100% Satisfaction Guarantee</span>
+                            <span data-en="100% Satisfaction Guarantee" data-ro="Garanție 100% Satisfacție">100% Satisfaction Guarantee</span>
                         </div>
                         <div class="feature">
                             <i class="fas fa-check-circle"></i>
-                            <span>Worldwide Shipping</span>
+                            <span data-en="Worldwide Shipping" data-ro="Livrare Mondială">Worldwide Shipping</span>
                         </div>
                     </div>
                     <a href="#contact" class="btn btn-primary">
-                        <span>Get in Touch</span>
+                        <span data-en="Get in Touch" data-ro="Contactează-ne">Get in Touch</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -422,14 +630,14 @@
         <div class="container">
             <div class="newsletter-content">
                 <div class="newsletter-text">
-                    <h3>Stay Updated</h3>
-                    <p>Subscribe to our newsletter for exclusive offers, new product launches, and 3D printing tips!</p>
+                    <h3 data-en="Stay Updated" data-ro="Rămâi la Curent">Stay Updated</h3>
+                    <p data-en="Subscribe to our newsletter for exclusive offers, new product launches, and 3D printing tips!" data-ro="Abonează-te la newsletter pentru oferte exclusive, lansări de produse noi și sfaturi de printare 3D!">Subscribe to our newsletter for exclusive offers, new product launches, and 3D printing tips!</p>
                 </div>
                 <form class="newsletter-form" id="newsletter-form">
                     <div class="input-wrapper">
-                        <input type="email" placeholder="Enter your email" required>
+                        <input type="email" data-placeholder-en="Enter your email" data-placeholder-ro="Introdu email-ul tău" placeholder="Enter your email" required>
                         <button type="submit" class="btn btn-primary">
-                            <span>Subscribe</span>
+                            <span data-en="Subscribe" data-ro="Abonează-te">Subscribe</span>
                             <i class="fas fa-paper-plane"></i>
                         </button>
                     </div>
@@ -442,8 +650,8 @@
     <section class="contact" id="contact">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">Contact</span>
-                <h2 class="section-title">Let's Create Together</h2>
+                <span class="section-badge" data-en="Contact" data-ro="Contact">Contact</span>
+                <h2 class="section-title" data-en="Let's Create Together" data-ro="Să Creăm Împreună">Let's Create Together</h2>
             </div>
             <div class="contact-grid">
                 <div class="contact-info">
@@ -452,7 +660,7 @@
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
                         <div class="info-content">
-                            <h4>Our Studio</h4>
+                            <h4 data-en="Our Studio" data-ro="Studioul Nostru">Our Studio</h4>
                             <p>123 Innovation Street<br>Tech City, TC 12345</p>
                         </div>
                     </div>
@@ -461,7 +669,7 @@
                             <i class="fas fa-envelope"></i>
                         </div>
                         <div class="info-content">
-                            <h4>Email Us</h4>
+                            <h4 data-en="Email Us" data-ro="Trimite Email">Email Us</h4>
                             <p>hello@3dprintstudio.com<br>support@3dprintstudio.com</p>
                         </div>
                     </div>
@@ -470,8 +678,8 @@
                             <i class="fas fa-phone"></i>
                         </div>
                         <div class="info-content">
-                            <h4>Call Us</h4>
-                            <p>+1 (555) 123-4567<br>Mon - Fri, 9am - 6pm</p>
+                            <h4 data-en="Call Us" data-ro="Sună-ne">Call Us</h4>
+                            <p>+1 (555) 123-4567<br><span data-en="Mon - Fri, 9am - 6pm" data-ro="Lun - Vin, 9:00 - 18:00">Mon - Fri, 9am - 6pm</span></p>
                         </div>
                     </div>
                     <div class="social-links">
@@ -486,41 +694,41 @@
                     <form class="contact-form" id="contact-form">
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="name">Full Name</label>
+                                <label for="name" data-en="Full Name" data-ro="Nume Complet">Full Name</label>
                                 <input type="text" id="name" name="name" required>
                             </div>
                             <div class="form-group">
-                                <label for="email">Email Address</label>
+                                <label for="email" data-en="Email Address" data-ro="Adresă Email">Email Address</label>
                                 <input type="email" id="email" name="email" required>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="subject">Subject</label>
+                            <label for="subject" data-en="Subject" data-ro="Subiect">Subject</label>
                             <select id="subject" name="subject">
-                                <option value="">Select a topic</option>
-                                <option value="custom-order">Custom Order</option>
-                                <option value="quote">Request Quote</option>
-                                <option value="support">Support</option>
-                                <option value="bulk-order">Bulk Order</option>
-                                <option value="other">Other</option>
+                                <option value="" data-en="Select a topic" data-ro="Selectează un subiect">Select a topic</option>
+                                <option value="custom-order" data-en="Custom Order" data-ro="Comandă Personalizată">Custom Order</option>
+                                <option value="quote" data-en="Request Quote" data-ro="Cerere Ofertă">Request Quote</option>
+                                <option value="support" data-en="Support" data-ro="Suport">Support</option>
+                                <option value="bulk-order" data-en="Bulk Order" data-ro="Comandă en Gros">Bulk Order</option>
+                                <option value="other" data-en="Other" data-ro="Altele">Other</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="message">Your Message</label>
+                            <label for="message" data-en="Your Message" data-ro="Mesajul Tău">Your Message</label>
                             <textarea id="message" name="message" rows="5" required></textarea>
                         </div>
                         <div class="form-group file-upload">
-                            <label>Attach File (Optional)</label>
+                            <label data-en="Attach File (Optional)" data-ro="Atașează Fișier (Opțional)">Attach File (Optional)</label>
                             <div class="file-input">
                                 <input type="file" id="file" name="file" accept=".stl,.obj,.3mf,.png,.jpg">
                                 <div class="file-label">
                                     <i class="fas fa-cloud-upload-alt"></i>
-                                    <span>Drop your file here or click to browse</span>
+                                    <span data-en="Drop your file here or click to browse" data-ro="Trage fișierul aici sau click pentru a naviga">Drop your file here or click to browse</span>
                                 </div>
                             </div>
                         </div>
                         <button type="submit" class="btn btn-primary btn-full">
-                            <span>Send Message</span>
+                            <span data-en="Send Message" data-ro="Trimite Mesaj">Send Message</span>
                             <i class="fas fa-paper-plane"></i>
                         </button>
                     </form>
@@ -538,7 +746,7 @@
                         <i class="fas fa-cube"></i>
                         <span>3D Print<span class="accent">Studio</span></span>
                     </a>
-                    <p>Transforming digital dreams into tangible reality. Premium 3D printing services for individuals and businesses worldwide.</p>
+                    <p data-en="Transforming digital dreams into tangible reality. Premium 3D printing services for individuals and businesses worldwide." data-ro="Transformăm visele digitale în realitate tangibilă. Servicii premium de printare 3D pentru persoane fizice și afaceri din întreaga lume.">Transforming digital dreams into tangible reality. Premium 3D printing services for individuals and businesses worldwide.</p>
                     <div class="payment-methods">
                         <i class="fab fa-cc-visa"></i>
                         <i class="fab fa-cc-mastercard"></i>
@@ -547,37 +755,37 @@
                     </div>
                 </div>
                 <div class="footer-links">
-                    <h4>Quick Links</h4>
+                    <h4 data-en="Quick Links" data-ro="Linkuri Rapide">Quick Links</h4>
                     <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#products">Products</a></li>
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#gallery">Gallery</a></li>
-                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#home" data-en="Home" data-ro="Acasă">Home</a></li>
+                        <li><a href="#products" data-en="Products" data-ro="Produse">Products</a></li>
+                        <li><a href="#services" data-en="Services" data-ro="Servicii">Services</a></li>
+                        <li><a href="#gallery" data-en="Gallery" data-ro="Galerie">Gallery</a></li>
+                        <li><a href="#about" data-en="About Us" data-ro="Despre Noi">About Us</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Customer Service</h4>
+                    <h4 data-en="Customer Service" data-ro="Serviciu Clienți">Customer Service</h4>
                     <ul>
-                        <li><a href="#">Shipping Info</a></li>
-                        <li><a href="#">Returns & Refunds</a></li>
-                        <li><a href="#">FAQs</a></li>
-                        <li><a href="#">Order Tracking</a></li>
-                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#" data-en="Shipping Info" data-ro="Info Livrare">Shipping Info</a></li>
+                        <li><a href="#" data-en="Returns & Refunds" data-ro="Returnări & Rambursări">Returns & Refunds</a></li>
+                        <li><a href="#" data-en="FAQs" data-ro="Întrebări Frecvente">FAQs</a></li>
+                        <li><a href="#" data-en="Order Tracking" data-ro="Urmărire Comandă">Order Tracking</a></li>
+                        <li><a href="#" data-en="Size Guide" data-ro="Ghid Mărimi">Size Guide</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Legal</h4>
+                    <h4 data-en="Legal" data-ro="Legal">Legal</h4>
                     <ul>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                        <li><a href="#">Cookie Policy</a></li>
-                        <li><a href="#">Licensing</a></li>
+                        <li><a href="#" data-en="Privacy Policy" data-ro="Politica de Confidențialitate">Privacy Policy</a></li>
+                        <li><a href="#" data-en="Terms of Service" data-ro="Termeni și Condiții">Terms of Service</a></li>
+                        <li><a href="#" data-en="Cookie Policy" data-ro="Politica Cookie-uri">Cookie Policy</a></li>
+                        <li><a href="#" data-en="Licensing" data-ro="Licențiere">Licensing</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 3D Print Studio. All rights reserved. Crafted with <i class="fas fa-heart"></i></p>
+                <p>&copy; 2024 3D Print Studio. <span data-en="All rights reserved." data-ro="Toate drepturile rezervate.">All rights reserved.</span> <span data-en="Crafted with" data-ro="Creat cu">Crafted with</span> <i class="fas fa-heart"></i></p>
             </div>
         </div>
     </footer>
@@ -585,7 +793,7 @@
     <!-- Shopping Cart Sidebar -->
     <div class="cart-sidebar" id="cart-sidebar">
         <div class="cart-header">
-            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <h3><i class="fas fa-shopping-cart"></i> <span data-en="Your Cart" data-ro="Coșul Tău">Your Cart</span></h3>
             <button class="close-cart" id="close-cart">
                 <i class="fas fa-times"></i>
             </button>
@@ -595,11 +803,11 @@
         </div>
         <div class="cart-footer">
             <div class="cart-total">
-                <span>Total:</span>
+                <span data-en="Total:" data-ro="Total:">Total:</span>
                 <span class="total-amount" id="total-amount">$0.00</span>
             </div>
             <button class="btn btn-primary btn-full" id="checkout-btn">
-                <span>Checkout</span>
+                <span data-en="Checkout" data-ro="Finalizează Comanda">Checkout</span>
                 <i class="fas fa-arrow-right"></i>
             </button>
         </div>
