@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | 3D Print Studio</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages/auth.css">
+    <link rel="stylesheet" href="../css/pages/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="logo">
+                <div class="logo-3d">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <span>3D Print<span class="accent">Studio</span></span>
+            </a>
+            <button class="sidebar-toggle" id="sidebar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">Main</span>
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#analytics" class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <span class="nav-section-title">Management</span>
+                <a href="#products" class="nav-item" data-section="products">
+                    <i class="fas fa-boxes"></i>
+                    <span>Products</span>
+                    <span class="nav-badge" id="products-count">0</span>
+                </a>
+                <a href="#orders" class="nav-item" data-section="orders">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Orders</span>
+                    <span class="nav-badge warning" id="orders-count">0</span>
+                </a>
+                <a href="#users" class="nav-item" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="#categories" class="nav-item" data-section="categories">
+                    <i class="fas fa-tags"></i>
+                    <span>Categories</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <span class="nav-section-title">Content</span>
+                <a href="#reviews" class="nav-item" data-section="reviews">
+                    <i class="fas fa-star"></i>
+                    <span>Reviews</span>
+                </a>
+                <a href="#media" class="nav-item" data-section="media">
+                    <i class="fas fa-images"></i>
+                    <span>Media</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <span class="nav-section-title">Settings</span>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="../index.html" class="nav-item">
+                <i class="fas fa-store"></i>
+                <span>View Store</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Top Bar -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search products, orders, users...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="header-btn notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="admin-user" id="admin-user">
+                    <div class="user-avatar">AD</div>
+                    <div class="user-info">
+                        <span class="user-name">Admin</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="admin-section active" id="section-dashboard">
+            <div class="section-header">
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's what's happening with your store.</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="stat-revenue">$0</span>
+                        <span class="stat-label">Total Revenue</span>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 12.5%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="stat-orders">0</span>
+                        <span class="stat-label">Total Orders</span>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 8.2%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="stat-users">0</span>
+                        <span class="stat-label">Customers</span>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 5.3%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="stat-products">0</span>
+                        <span class="stat-label">Products</span>
+                        <span class="stat-change neutral">
+                            <i class="fas fa-minus"></i> 0%
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-card large">
+                    <div class="card-header">
+                        <h3>Sales Overview</h3>
+                        <select class="chart-filter">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Last 90 days</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3>Orders by Status</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="ordersChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Orders -->
+            <div class="data-card">
+                <div class="card-header">
+                    <h3>Recent Orders</h3>
+                    <a href="#orders" class="view-all">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Products</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-orders">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Bottom Row -->
+            <div class="bottom-row">
+                <!-- Top Products -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3>Top Products</h3>
+                    </div>
+                    <div class="top-products" id="top-products">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                
+                <!-- Low Stock Alert -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3>Low Stock Alert</h3>
+                        <span class="alert-badge"><i class="fas fa-exclamation-triangle"></i></span>
+                    </div>
+                    <div class="low-stock-list" id="low-stock">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="admin-section" id="section-products">
+            <div class="section-header">
+                <div>
+                    <h1>Products</h1>
+                    <p>Manage your product catalog</p>
+                </div>
+                <button class="btn btn-primary" id="add-product-btn">
+                    <i class="fas fa-plus"></i>
+                    Add Product
+                </button>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="search-filter">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search products..." id="product-search">
+                </div>
+                <select class="filter-select" id="category-filter">
+                    <option value="">All Categories</option>
+                </select>
+                <select class="filter-select" id="status-filter">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+                <select class="filter-select" id="stock-filter">
+                    <option value="">All Stock</option>
+                    <option value="in-stock">In Stock</option>
+                    <option value="low-stock">Low Stock</option>
+                    <option value="out-of-stock">Out of Stock</option>
+                </select>
+            </div>
+            
+            <!-- Products Table -->
+            <div class="data-card">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-products"></th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Sales</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span class="showing-text">Showing <span id="showing-count">0</span> products</span>
+                    <div class="pagination" id="products-pagination">
+                        <!-- Pagination -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section class="admin-section" id="section-orders">
+            <div class="section-header">
+                <div>
+                    <h1>Orders</h1>
+                    <p>Manage customer orders</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Order Stats -->
+            <div class="order-stats">
+                <div class="order-stat pending">
+                    <span class="count" id="pending-count">0</span>
+                    <span class="label">Pending</span>
+                </div>
+                <div class="order-stat processing">
+                    <span class="count" id="processing-count">0</span>
+                    <span class="label">Processing</span>
+                </div>
+                <div class="order-stat shipped">
+                    <span class="count" id="shipped-count">0</span>
+                    <span class="label">Shipped</span>
+                </div>
+                <div class="order-stat delivered">
+                    <span class="count" id="delivered-count">0</span>
+                    <span class="label">Delivered</span>
+                </div>
+                <div class="order-stat cancelled">
+                    <span class="count" id="cancelled-count">0</span>
+                    <span class="label">Cancelled</span>
+                </div>
+            </div>
+            
+            <!-- Orders Table -->
+            <div class="data-card">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section class="admin-section" id="section-users">
+            <div class="section-header">
+                <div>
+                    <h1>Users</h1>
+                    <p>Manage customer accounts</p>
+                </div>
+            </div>
+            
+            <div class="data-card">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Orders</th>
+                                <th>Spent</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="admin-section" id="section-settings">
+            <div class="section-header">
+                <h1>Settings</h1>
+                <p>Configure your store settings</p>
+            </div>
+            
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3><i class="fas fa-store"></i> Store Settings</h3>
+                    <div class="form-group">
+                        <label>Store Name</label>
+                        <input type="text" value="3D Print Studio">
+                    </div>
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <select>
+                            <option>USD ($)</option>
+                            <option>EUR (€)</option>
+                            <option>RON (lei)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tax Rate (%)</label>
+                        <input type="number" value="8" min="0" max="100">
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3><i class="fas fa-truck"></i> Shipping Settings</h3>
+                    <div class="form-group">
+                        <label>Standard Shipping Cost</label>
+                        <input type="number" value="9.99" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Free Shipping Threshold</label>
+                        <input type="number" value="100" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Express Shipping Cost</label>
+                        <input type="number" value="19.99" step="0.01">
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3><i class="fas fa-database"></i> Database</h3>
+                    <p class="settings-info">Manage your local database</p>
+                    <div class="settings-actions">
+                        <button class="btn btn-secondary" id="export-data">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                        <button class="btn btn-secondary" id="import-data">
+                            <i class="fas fa-upload"></i> Import Data
+                        </button>
+                        <button class="btn btn-danger" id="reset-data">
+                            <i class="fas fa-trash"></i> Reset Database
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other sections placeholders -->
+        <section class="admin-section" id="section-analytics">
+            <div class="section-header">
+                <h1>Analytics</h1>
+                <p>Detailed insights about your store performance</p>
+            </div>
+            <div class="coming-soon">
+                <i class="fas fa-chart-area"></i>
+                <h2>Analytics Dashboard</h2>
+                <p>Advanced analytics features coming soon!</p>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-categories">
+            <div class="section-header">
+                <h1>Categories</h1>
+                <p>Manage product categories</p>
+            </div>
+            <div class="categories-grid" id="categories-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-reviews">
+            <div class="section-header">
+                <h1>Reviews</h1>
+                <p>Manage customer reviews</p>
+            </div>
+            <div class="coming-soon">
+                <i class="fas fa-star"></i>
+                <h2>Reviews Management</h2>
+                <p>Review management features coming soon!</p>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-media">
+            <div class="section-header">
+                <h1>Media Library</h1>
+                <p>Manage your images and files</p>
+            </div>
+            <div class="coming-soon">
+                <i class="fas fa-images"></i>
+                <h2>Media Library</h2>
+                <p>Media management features coming soon!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Modal -->
+    <div class="admin-modal" id="product-modal">
+        <div class="admin-modal-content large">
+            <div class="modal-header">
+                <h2 id="product-modal-title">Add New Product</h2>
+                <button class="modal-close" id="product-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="product-form">
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label>Product Name (English) *</label>
+                                <input type="text" id="product-name-en" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Product Name (Romanian) *</label>
+                                <input type="text" id="product-name-ro" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Description (English) *</label>
+                                <textarea id="product-desc-en" rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Description (Romanian) *</label>
+                                <textarea id="product-desc-ro" rows="4" required></textarea>
+                            </div>
+                        </div>
+                        <div class="form-column">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Price *</label>
+                                    <input type="number" id="product-price" step="0.01" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Old Price</label>
+                                    <input type="number" id="product-old-price" step="0.01" min="0">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Stock *</label>
+                                    <input type="number" id="product-stock" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Category *</label>
+                                    <select id="product-category" required></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Badge</label>
+                                <select id="product-badge">
+                                    <option value="">None</option>
+                                    <option value="new">New</option>
+                                    <option value="sale">Sale</option>
+                                    <option value="featured">Featured</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Icon (Font Awesome class)</label>
+                                <input type="text" id="product-icon" placeholder="fa-cube">
+                            </div>
+                            <div class="form-group">
+                                <label>Gradient Color</label>
+                                <input type="text" id="product-gradient" placeholder="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Material</label>
+                                    <input type="text" id="product-material">
+                                </div>
+                                <div class="form-group">
+                                    <label>Print Time</label>
+                                    <input type="text" id="product-print-time">
+                                </div>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="product-featured">
+                                    <span class="checkmark"></span>
+                                    Featured Product
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="product-active" checked>
+                                    <span class="checkmark"></span>
+                                    Active
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="product-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="admin-modal" id="order-modal">
+        <div class="admin-modal-content">
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <button class="modal-close" id="order-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="order-details">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="../js/modules/database.js"></script>
+    <script src="../js/pages/admin.js"></script>
+</body>
+</html>

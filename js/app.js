@@ -147,6 +147,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollAnimations();
     initStatCounters();
     initLanguageSwitcher();
+    
+    // Initialize Authentication
+    if (typeof Auth !== 'undefined') {
+        Auth.init();
+    }
 });
 
 // ================================
